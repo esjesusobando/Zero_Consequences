@@ -112,7 +112,7 @@ export default function SettingsView({
           <Sparkles className={`w-5 h-5 ${isLight ? 'text-zinc-700' : 'text-neon-cyan animate-pulse'}`} />
           {t.registry}
         </h3>
-        <p className={`text-sm leading-relaxed mb-6 font-medium ${isLight ? 'text-zinc-550' : 'text-[#7A839E]'}`}>
+        <p className={`text-sm leading-relaxed mb-6 font-medium ${isLight ? 'text-zinc-500' : 'text-[#7A839E]'}`}>
           {t.desc}
         </p>
 
@@ -145,7 +145,7 @@ export default function SettingsView({
                       <img 
                         src={acc.user.picture} 
                         alt={acc.user.name} 
-                        className={`w-11 h-11 rounded-full object-cover border ${isLight ? 'border-zinc-150' : 'border-[#1E2435]'}`}
+                        className={`w-11 h-11 rounded-full object-cover border ${isLight ? 'border-zinc-200' : 'border-[#1E2435]'}`}
                         referrerPolicy="no-referrer"
                       />
                     ) : (
@@ -183,7 +183,7 @@ export default function SettingsView({
                   </div>
 
                   <div className={`mt-5 pt-3 border-t flex items-center justify-between gap-2 ${
-                    isLight ? 'border-zinc-150' : 'border-[#1E2435]'
+                    isLight ? 'border-zinc-200' : 'border-[#1E2435]'
                   }`}>
                     <button
                       disabled={isActive}
@@ -235,7 +235,7 @@ export default function SettingsView({
           <Key className={`w-5 h-5 ${isLight ? 'text-zinc-700' : 'text-neon-cyan'}`} />
           {language === 'es' ? 'Claves de API de Inteligencia Artificial' : 'AI Model Key Integration Store'}
         </h3>
-        <p className={`text-sm leading-relaxed mb-6 font-medium ${isLight ? 'text-zinc-550' : 'text-[#7A839E]'}`}>
+        <p className={`text-sm leading-relaxed mb-6 font-medium ${isLight ? 'text-zinc-500' : 'text-[#7A839E]'}`}>
           {language === 'es' 
             ? 'Regístralas de forma totalmente segura. Las claves se guardan exclusivamente en el almacenamiento local cifrado de su navegador y no se transmiten a terceros.' 
             : 'Configure your integration keys securely. Keys are saved solely in your local browser sandbox storage and never shared with external middleware.'}
@@ -245,7 +245,7 @@ export default function SettingsView({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Claude API Input */}
             <div className="flex flex-col gap-1.5 text-left">
-              <label className={`text-xs font-mono font-bold tracking-wider ${isLight ? 'text-zinc-650' : 'text-[#7A839E]'}`}>
+              <label className={`text-xs font-mono font-bold tracking-wider ${isLight ? 'text-zinc-600' : 'text-[#7A839E]'}`}>
                 CLAUDE (ANTHROPIC API)
               </label>
               <div className="relative flex items-center">
@@ -256,7 +256,7 @@ export default function SettingsView({
                   placeholder="sk-ant-..."
                   className={`w-full font-mono text-xs p-3 pr-10 rounded-full transition-all duration-150 focus:outline-none ${
                     isLight 
-                      ? 'bg-zinc-50 border border-zinc-200 text-zinc-950 focus:border-zinc-450' 
+                      ? 'bg-zinc-50 border border-zinc-200 text-zinc-950 focus:border-zinc-400' 
                       : 'bg-[#131826]/75 border border-[#1E2435] text-white focus:border-[#00f0ff]'
                   }`}
                 />
@@ -272,7 +272,7 @@ export default function SettingsView({
 
             {/* Minimax API Input */}
             <div className="flex flex-col gap-1.5 text-left">
-              <label className={`text-xs font-mono font-bold tracking-wider ${isLight ? 'text-zinc-650' : 'text-[#7A839E]'}`}>
+              <label className={`text-xs font-mono font-bold tracking-wider ${isLight ? 'text-zinc-600' : 'text-[#7A839E]'}`}>
                 MINIMAX (KEY STORE)
               </label>
               <div className="relative flex items-center">
@@ -283,7 +283,7 @@ export default function SettingsView({
                   placeholder="minimax-api-..."
                   className={`w-full font-mono text-xs p-3 pr-10 rounded-full transition-all duration-150 focus:outline-none ${
                     isLight 
-                      ? 'bg-zinc-50 border border-zinc-200 text-zinc-950 focus:border-zinc-450' 
+                      ? 'bg-zinc-50 border border-zinc-200 text-zinc-950 focus:border-zinc-400' 
                       : 'bg-[#131826]/75 border border-[#1E2435] text-white focus:border-[#00f0ff]'
                   }`}
                 />
@@ -299,7 +299,7 @@ export default function SettingsView({
 
             {/* Opencode API Input */}
             <div className="flex flex-col gap-1.5 text-left">
-              <label className={`text-xs font-mono font-bold tracking-wider ${isLight ? 'text-zinc-650' : 'text-[#7A839E]'}`}>
+              <label className={`text-xs font-mono font-bold tracking-wider ${isLight ? 'text-zinc-600' : 'text-[#7A839E]'}`}>
                 OPENCODE (MODELS HUB)
               </label>
               <div className="relative flex items-center">
@@ -310,7 +310,7 @@ export default function SettingsView({
                   placeholder="opencode-token-..."
                   className={`w-full font-mono text-xs p-3 pr-10 rounded-full transition-all duration-150 focus:outline-none ${
                     isLight 
-                      ? 'bg-zinc-50 border border-zinc-200 text-zinc-950 focus:border-zinc-450' 
+                      ? 'bg-zinc-50 border border-zinc-200 text-zinc-950 focus:border-zinc-400' 
                       : 'bg-[#131826]/75 border border-[#1E2435] text-white focus:border-[#00f0ff]'
                   }`}
                 />
@@ -326,7 +326,7 @@ export default function SettingsView({
 
             {/* Go API Input */}
             <div className="flex flex-col gap-1.5 text-left">
-              <label className={`text-xs font-mono font-bold tracking-wider ${isLight ? 'text-zinc-650' : 'text-[#7A839E]'}`}>
+              <label className={`text-xs font-mono font-bold tracking-wider ${isLight ? 'text-zinc-600' : 'text-[#7A839E]'}`}>
                 GO (SERVICE SECRETS)
               </label>
               <div className="relative flex items-center">
@@ -337,7 +337,7 @@ export default function SettingsView({
                   placeholder="go-auth-..."
                   className={`w-full font-mono text-xs p-3 pr-10 rounded-full transition-all duration-150 focus:outline-none ${
                     isLight 
-                      ? 'bg-zinc-50 border border-zinc-200 text-zinc-950 focus:border-zinc-450' 
+                      ? 'bg-zinc-50 border border-zinc-200 text-zinc-950 focus:border-zinc-400' 
                       : 'bg-[#131826]/75 border border-[#1E2435] text-white focus:border-[#00f0ff]'
                   }`}
                 />
@@ -384,7 +384,7 @@ export default function SettingsView({
           <Settings className="w-5 h-5 text-neon-cyan" /> {t.env}
         </h3>
 
-        <p className={`text-sm leading-relaxed mb-6 font-medium ${isLight ? 'text-zinc-550' : 'text-[#7A839E]'}`}>
+        <p className={`text-sm leading-relaxed mb-6 font-medium ${isLight ? 'text-zinc-500' : 'text-[#7A839E]'}`}>
           {t.env_desc}
         </p>
 
@@ -441,7 +441,7 @@ export default function SettingsView({
                   <ExternalLink className="w-3.5 h-3.5 inline-block" />
                 </a>
               </h4>
-              <p className={`text-xs mt-1 ${isLight ? 'text-zinc-550' : 'text-[#7A839E]'}`}>
+              <p className={`text-xs mt-1 ${isLight ? 'text-zinc-500' : 'text-[#7A839E]'}`}>
                 {language === 'es' ? "Ir a Google Cloud Console -> API y servicios -> Credenciales." : "Go to Google Cloud Platform Console \u2192 APIS & Services \u2192 Credentials."}
               </p>
             </div>
@@ -455,7 +455,7 @@ export default function SettingsView({
             </div>
             <div>
               <h4 className={`font-bold text-sm ${isLight ? 'text-zinc-900 font-sans' : 'text-white font-display'}`}>{language === 'es' ? "Crear credenciales de ID de cliente OAuth" : "Create OAuth CLIENT ID credentials"}</h4>
-              <p className={`text-xs mt-1 leading-relaxed ${isLight ? 'text-zinc-550' : 'text-[#7A839E]'}`}>
+              <p className={`text-xs mt-1 leading-relaxed ${isLight ? 'text-zinc-500' : 'text-[#7A839E]'}`}>
                 {language === 'es' ? "Haga clic en + Crear credenciales \u2192 seleccione ID de cliente OAuth. En Tipo de aplicación, seleccione Aplicación web." : "Click + Create Credentials \u2192 select OAuth Client ID. Under Application Type, select Web Application."}
               </p>
             </div>
@@ -469,7 +469,7 @@ export default function SettingsView({
             </div>
             <div>
               <h4 className={`font-bold text-sm ${isLight ? 'text-zinc-900 font-sans' : 'text-white font-display'}`}>{language === 'es' ? "Vincular las URIs de redirección autorizadas" : "Bind the Authorized URIs"}</h4>
-              <p className={`text-xs mt-1 leading-relaxed ${isLight ? 'text-zinc-550' : 'text-[#7A839E]'}`}>
+              <p className={`text-xs mt-1 leading-relaxed ${isLight ? 'text-zinc-500' : 'text-[#7A839E]'}`}>
                 {language === 'es' ? "Agregue su dominio de desarrollo a Orígenes de JavaScript autorizados. Copie la URI de redirección autorizada de arriba e insértela en GCP." : "Inside GCP, add your development domain into Authorized JavaScript Origins. Copy the Authorized Redirect URI from step 1 above, paste it into the GCP callback registry box, and save."}
               </p>
             </div>
@@ -483,7 +483,7 @@ export default function SettingsView({
             </div>
             <div>
               <h4 className={`font-bold text-sm ${isLight ? 'text-zinc-900 font-sans' : 'text-white font-display'}`}>{language === 'es' ? "Registrar las variables Secrets en AI Studio" : "Declare Secrets Variables inside AI Studio"}</h4>
-              <p className={`text-xs mt-1 leading-relaxed ${isLight ? 'text-zinc-550' : 'text-[#7A839E]'}`}>
+              <p className={`text-xs mt-1 leading-relaxed ${isLight ? 'text-zinc-500' : 'text-[#7A839E]'}`}>
                 {language === 'es' ? "Declare sus credenciales en el panel de Secrets de Google AI Studio configurando GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET." : "Once GCP generates your Client ID and Client Secret, declare these in your Secrets panel inside Google AI Studio set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET variables."}
               </p>
             </div>
@@ -500,7 +500,7 @@ export default function SettingsView({
             <ShieldAlert className={`w-5 h-5 ${isLight ? 'text-amber-600' : 'text-[#FFB400]'}`} />
             <h4 className={`semibold text-sm ${isLight ? 'text-zinc-900 font-sans font-bold' : 'text-white font-display'}`}>SECURITY_POLICIES</h4>
           </div>
-          <p className={`text-xs leading-relaxed ${isLight ? 'text-zinc-550 font-medium' : 'text-[#7A839E]'}`}>
+          <p className={`text-xs leading-relaxed ${isLight ? 'text-zinc-500 font-medium' : 'text-[#7A839E]'}`}>
             {language === 'es' ? "Las sesiones de autenticación, alcances de tokens y claves se guardan en el cliente temporalmente. Nunca persisten para salvaguardar la privacidad." : "All user authentication handles, access scopes tokens, and synchronized credentials are cached fully in-memory client-side. They never persist on disk to assure operator integrity."}
           </p>
         </div>
@@ -509,7 +509,7 @@ export default function SettingsView({
           isLight ? 'bg-white border-zinc-200 shadow-sm' : 'bg-[#131826]/70 border-[#1E2435]'
         }`}>
           <div className="flex items-center gap-2 mb-3">
-            <Cpu className={`w-5 h-5 ${isLight ? 'text-zinc-805' : 'text-[#00f0ff]'}`} />
+            <Cpu className={`w-5 h-5 ${isLight ? 'text-zinc-800' : 'text-[#00f0ff]'}`} />
             <h4 className={`semibold text-sm ${isLight ? 'text-zinc-900 font-sans font-bold' : 'text-white font-display'}`}>ENVIRONMENT_METADATA</h4>
           </div>
           <div className={`space-y-1.5 font-mono text-[10px] ${isLight ? 'text-zinc-500' : 'text-[#7A839E]'}`}>

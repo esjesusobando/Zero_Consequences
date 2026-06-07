@@ -148,7 +148,7 @@ export default function Sidebar({
                 : 'w-full p-3'
             } ${
               isLight 
-                ? 'border-zinc-200 bg-zinc-50 hover:bg-white hover:border-[#0052FF] hover:shadow-[0_4px_12px_rgba(0,82,255,0.08)] text-zinc-805' 
+                ? 'border-zinc-200 bg-zinc-50 hover:bg-white hover:border-[#0052FF] hover:shadow-[0_4px_12px_rgba(0,82,255,0.08)] text-zinc-800' 
                 : 'border-graphite bg-void/50 hover:bg-[#131826]/70 text-white'
             }`}
             title={isDocked && user ? `Operator: ${user.name} (${user.email})` : undefined}
@@ -163,7 +163,7 @@ export default function Sidebar({
                 />
               ) : (
                 <div className={`w-7 h-7 rounded-full flex items-center justify-center font-display font-bold text-[10px] select-none flex-shrink-0 ${
-                  isLight ? 'bg-zinc-200 text-zinc-750' : 'bg-carbon text-neon-cyan border border-[#1E2435]'
+                  isLight ? 'bg-zinc-200 text-zinc-700' : 'bg-carbon text-neon-cyan border border-[#1E2435]'
                 }`}>
                   {user?.name ? user.name[0].toUpperCase() : "G"}
                 </div>
@@ -216,7 +216,7 @@ export default function Sidebar({
                 </div>
 
                 <div className={`font-mono text-[9px] mt-2 flex items-center gap-1.5 uppercase font-semibold ${
-                  isLight ? 'text-zinc-650' : 'text-neon-cyan'
+                  isLight ? 'text-zinc-500' : 'text-neon-cyan'
                 }`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${
                     user 
@@ -350,28 +350,28 @@ export default function Sidebar({
             <div key={item.id} className="px-2">
               <button
                 onClick={() => onViewChange(item.id)}
-                className={`w-full flex items-center transition-all duration-300 cursor-pointer ${
+                className={`w-full flex items-center text-xs transition-all duration-300 cursor-pointer ${
                   isDocked 
                     ? "justify-center py-4 px-0 border-l-0 border-r-0 rounded-xl" 
-                    : "gap-3.5 px-5 py-3 rounded-full text-left"
+                    : "gap-3 px-4 py-2.5 rounded-full text-left"
                 } ${
                   isActive
                     ? isLight 
-                      ? "bg-gradient-to-r from-[#0052FF] via-[#3B82F6] to-[#8FEF10] text-white font-semibold shadow-[0_4px_12px_rgba(0,82,255,0.2)] scale-[1.02]"
+                      ? "bg-gradient-to-r from-[#0052FF] via-[#3B82F6] to-[#8FEF10] text-white font-bold shadow-[0_4px_12px_rgba(0,82,255,0.2)] scale-[1.01]"
                       : "bg-[#1E2435] text-[#00f0ff] border-l-4 border-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.15)] font-semibold"
                     : isLight
-                      ? "text-zinc-650 hover:text-[#0052FF] hover:bg-[#0052FF]/5"
+                      ? "text-zinc-600 hover:text-[#0052FF] hover:bg-[#0052FF]/5"
                       : "text-[#7A839E] hover:text-white hover:bg-[#131826]/60"
                 }`}
                 title={isDocked ? item.label : undefined}
               >
-                <IconComponent className={`w-4.5 h-4.5 ${
+                <IconComponent className={`w-4 h-4 ${
                   isActive 
                     ? 'text-white' 
                     : isLight ? 'text-zinc-500' : 'text-[#7A839E]'
                 }`} />
                 {!isDocked && (
-                  <span className={`${isLight ? 'font-sans font-medium' : 'font-mono tracking-wider'}`}>
+                  <span className={`text-[10px] tracking-wider uppercase ${isLight ? 'font-sans font-bold' : 'font-mono'}`}>
                     {item.label}
                   </span>
                 )}

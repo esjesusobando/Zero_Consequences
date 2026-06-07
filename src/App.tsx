@@ -45,6 +45,54 @@ export default function App() {
     return (localStorage.getItem("CONSEQUENCES_FOCUS_THEME") as 'craft' | 'cyber') || 'craft';
   });
 
+  const [isZenMode, setIsZenMode] = useState<boolean>(() => {
+    return localStorage.getItem("CONSEQUENCES_ZEN_MODE") === "true";
+  });
+
+  const handleToggleZenMode = () => {
+    const nextVal = !isZenMode;
+    setIsZenMode(nextVal);
+    localStorage.setItem("CONSEQUENCES_ZEN_MODE", String(nextVal));
+  };
+
+  const handleUpdateCalendarEvent = async (
+    id: string,
+    updatedData: {
+      summary?: string;
+      description?: string;
+      location?: string;
+      note?: string;
+      startDateTime?: string;
+      endDateTime?: string;
+    }
+  ) => {
+    try {
+      const headers: HeadersInit = { "Content-Type": "application/json" };
+      if (accessToken) {
+        headers["Authorization"] = `Bearer ${accessToken}`;
+      }
+      const response = await fetch("/api/calendar/update", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ id, ...updatedData })
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (data.success && data.item) {
+          // Sync immediately in local state
+          setCalendarEvents(prev =>
+            prev.map(evt => evt.id === id ? { ...evt, ...data.item } : evt)
+          );
+          return true;
+        }
+      }
+      return false;
+    } catch (err) {
+      console.error("Calendar update fetch fail:", err);
+      return false;
+    }
+  };
+
   useEffect(() => {
     const handleStorage = () => {
       const mode = (localStorage.getItem("CONSEQUENCES_FOCUS_THEME") as 'craft' | 'cyber') || 'craft';
@@ -557,6 +605,9 @@ export default function App() {
             onViewChange={setCurrentView}
             language={language}
             themeMode={themeMode}
+            isZenMode={isZenMode}
+            onToggleZenMode={handleToggleZenMode}
+            onUpdateCalendarEvent={handleUpdateCalendarEvent}
           />
         );
       case 'mail':
@@ -612,24 +663,26 @@ export default function App() {
     <div className="flex flex-col md:flex-row h-screen overflow-hidden selection:bg-[#00f0ff] selection:text-black">
       
       {/* Sidebar Navigation */}
-      <Sidebar
-        currentView={currentView}
-        onViewChange={(view) => {
-          setCurrentView(view);
-          setSearchQuery(""); // Clear searches automatically on view hops
-        }}
-        user={user}
-        onSync={() => syncWorkspaceData(accessToken)}
-        onLogout={handleLogout}
-        isSyncing={isSyncing}
-        accounts={accounts}
-        onSwitchAccount={setActiveEmail}
-        onAddAccount={handleSignInGoogle}
-        sidebarState={sidebarState}
-        onSidebarStateChange={handleSidebarStateChange}
-        language={language}
-        themeMode={themeMode}
-      />
+      {!isZenMode && (
+        <Sidebar
+          currentView={currentView}
+          onViewChange={(view) => {
+            setCurrentView(view);
+            setSearchQuery(""); // Clear searches automatically on view hops
+          }}
+          user={user}
+          onSync={() => syncWorkspaceData(accessToken)}
+          onLogout={handleLogout}
+          isSyncing={isSyncing}
+          accounts={accounts}
+          onSwitchAccount={setActiveEmail}
+          onAddAccount={handleSignInGoogle}
+          sidebarState={sidebarState}
+          onSidebarStateChange={handleSidebarStateChange}
+          language={language}
+          themeMode={themeMode}
+        />
+      )}
 
       {/* Main Board Canvas */}
       <main className={`flex-grow flex flex-col h-full overflow-hidden relative transition-colors duration-350 ${
@@ -659,6 +712,8 @@ export default function App() {
             localStorage.setItem("CONSEQUENCES_FOCUS_THEME", mode);
             window.dispatchEvent(new Event("storage"));
           }}
+          isZenMode={isZenMode}
+          onToggleZenMode={handleToggleZenMode}
         />
 
         {/* View Layout Container */}

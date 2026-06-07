@@ -61,7 +61,7 @@ export default function MailView({
                   ? "border-amber-600 text-amber-700 bg-amber-50"
                   : "border-[#FFB400] text-[#FFB400] bg-[#FFB400]/5" 
                 : isLight
-                  ? "border-zinc-200 text-zinc-650 bg-white hover:bg-zinc-50"
+                  ? "border-zinc-200 text-zinc-600 bg-white hover:bg-zinc-50"
                   : "border-[#1E2435] text-[#7A839E] hover:text-white"
             }`}
           >
@@ -96,7 +96,7 @@ export default function MailView({
                           ? "bg-amber-50/50 border-amber-300 hover:border-amber-400"
                           : "bg-[#FFB400]/5 border-[#FFB400]/40 hover:border-[#FFB400]" 
                         : isLight
-                          ? "bg-white border-zinc-250 hover:border-zinc-350 hover:bg-zinc-50/40"
+                          ? "bg-white border-zinc-300 hover:border-zinc-400 hover:bg-zinc-50/40"
                           : "bg-[#131826]/30 border-[#1E2435] hover:border-[#7A839E]"
                   }`}
                 >

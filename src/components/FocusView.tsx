@@ -661,7 +661,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
                 onClick={() => { setTimeLeft(duration); setTimerActive(false); }}
                 className={`border px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
                   isLight 
-                    ? 'border-zinc-200 text-zinc-550 bg-white hover:bg-zinc-50 hover:text-zinc-800 hover:border-zinc-350' 
+                    ? 'border-zinc-200 text-zinc-500 bg-white hover:bg-zinc-50 hover:text-zinc-800 hover:border-zinc-300' 
                     : 'border-[#1E2435] text-[#7A839E] hover:border-[#7A839E] hover:text-white'
                 }`}
               >
@@ -670,7 +670,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
             </div>
 
             {/* Presets Grid Switcher */}
-            <div className={`w-full border-t pt-4 font-mono ${isLight ? 'border-zinc-150' : 'border-[#1E2435]'}`}>
+            <div className={`w-full border-t pt-4 font-mono ${isLight ? 'border-zinc-200' : 'border-[#1E2435]'}`}>
               <span className={`block text-[9px] uppercase tracking-widest mb-3 text-center font-semibold ${isLight ? 'text-zinc-400' : 'text-[#4A5273]'}`}>
                 {language === 'es' ? "INTERVALOS DISPONIBLES" : "SELECT TIMER PRESET"}
               </span>
@@ -790,7 +790,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
               }`}>
                 <div className="flex justify-between items-center pb-1.5 border-b border-zinc-200/80 dark:border-[#1E2435]">
                   <span className="font-mono text-[9px] font-bold text-zinc-500 uppercase tracking-wider">NOTION / TODOIST TOKENS</span>
-                  <button onClick={() => setShowConfig(false)} className="text-zinc-400 hover:text-zinc-650">
+                  <button onClick={() => setShowConfig(false)} className="text-zinc-400 hover:text-zinc-600">
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -905,7 +905,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
                     isLight 
                       ? (isRecording 
                           ? 'border-rose-300 text-rose-600 bg-rose-50 font-semibold' 
-                          : 'border-zinc-200 text-zinc-650 bg-white hover:bg-zinc-50 hover:border-zinc-300')
+                          : 'border-zinc-200 text-zinc-600 bg-white hover:bg-zinc-50 hover:border-zinc-300')
                       : (isRecording 
                           ? "border-[#FF2E9A] text-white bg-[#FF2E9A]/15 font-bold" 
                           : "border-[#1E2435] text-[#7A839E] hover:border-[#FF2E9A] hover:text-white")
@@ -922,7 +922,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
                   disabled={isRefining || !contentInput.trim()}
                   className={`px-4 py-2 border rounded-full font-mono text-[10px] tracking-wider uppercase flex items-center gap-2 cursor-pointer transition-all disabled:opacity-40 ${
                     isLight 
-                      ? 'border-zinc-250 text-zinc-650 bg-white hover:bg-zinc-50 hover:text-zinc-900 hover:border-zinc-400' 
+                      ? 'border-zinc-300 text-zinc-600 bg-white hover:bg-zinc-50 hover:text-zinc-900 hover:border-zinc-400' 
                       : 'border-[#1E2435] text-[#7A839E] hover:border-[#00F0FF] hover:text-white'
                   }`}
                   title={t.focus.refine_ai}
@@ -1013,7 +1013,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
                               : 'border-[#1E2435] text-[#7A839E] bg-[#04060A]/40'
                           }`}
                         >
-                          <FileText className={`w-3 h-3 ${isLight ? 'text-zinc-650' : 'text-[#FF2E9A]'}`} /> TODOIST
+                          <FileText className={`w-3 h-3 ${isLight ? 'text-zinc-500' : 'text-[#FF2E9A]'}`} /> TODOIST
                         </button>
 
                         <button
@@ -1076,11 +1076,11 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
 
                 {/* Highly viewable clean countdown badge display block */}
                 <div className={`border px-4 py-4 rounded-xl flex flex-col items-center justify-center my-1.5 text-center transition-colors ${
-                  isLight ? 'bg-zinc-50 border-zinc-150' : 'bg-[#131826]/30 border-[#1E2435]'
+                  isLight ? 'bg-zinc-50 border-zinc-200' : 'bg-[#131826]/30 border-[#1E2435]'
                 }`}>
                   <span className="text-[8px] text-zinc-400 uppercase tracking-widest font-bold block mb-1">{t.focus.start_in.toUpperCase()}</span>
                   <span className={`text-base font-bold tracking-wider font-mono whitespace-nowrap overflow-ellipsis ${
-                    isLight ? 'text-zinc-800' : 'text-[#00F0FF] drop-shadow-[0_0_8px_rgba(0,240,255,0.25)]'
+                    isLight ? 'text-zinc-800' : 'text-[#00F0FF]'
                   }`}>
                     {timeRemaining}
                   </span>
@@ -1091,7 +1091,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
                   
                   {/* Day row */}
                   <div className={`flex justify-between items-center px-3 py-2 rounded-xl border min-w-0 ${
-                    isLight ? 'bg-zinc-50/40 border-zinc-150' : 'bg-[#131826]/20 border-[#1E2435]/40 text-white'
+                    isLight ? 'bg-zinc-50/40 border-zinc-200' : 'bg-[#131826]/20 border-[#1E2435]/40 text-white'
                   }`}>
                     <span className="uppercase text-[8px] font-bold text-zinc-400">{t.focus.day.toUpperCase()}</span>
                     <span className={`font-medium text-[9px] text-right truncate pl-2 max-w-[145px] ${isLight ? 'text-zinc-700' : 'text-white'}`}>
@@ -1101,7 +1101,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
 
                   {/* Time interval range */}
                   <div className={`flex justify-between items-center px-3 py-2 rounded-xl border min-w-0 ${
-                    isLight ? 'bg-zinc-50/40 border-zinc-150' : 'bg-[#131826]/20 border-[#1E2435]/40 text-white'
+                    isLight ? 'bg-zinc-50/40 border-zinc-200' : 'bg-[#131826]/20 border-[#1E2435]/40 text-white'
                   }`}>
                     <span className="uppercase text-[8px] font-bold text-zinc-400">{t.focus.time.toUpperCase()}</span>
                     <span className={`font-medium text-[9px] text-right whitespace-nowrap pl-2 ${isLight ? 'text-zinc-700' : 'text-white'}`}>
@@ -1111,7 +1111,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
 
                   {/* Location Coordinate */}
                   <div className={`flex flex-col gap-1.5 p-3 rounded-xl border min-w-0 text-left ${
-                    isLight ? 'bg-zinc-50/40 border-zinc-150' : 'bg-[#131826]/20 border-[#1E2435]/40 text-white'
+                    isLight ? 'bg-zinc-50/40 border-zinc-200' : 'bg-[#131826]/20 border-[#1E2435]/40 text-white'
                   }`}>
                     <span className="uppercase text-[8px] font-bold text-zinc-400 block">{t.focus.location.toUpperCase()}</span>
                     <span className={`text-[9px] truncate max-w-full leading-normal break-all block ${isLight ? 'text-zinc-700' : 'text-stone-300'}`} title={nextEvent.location || t.focus.no_location}>
@@ -1124,7 +1124,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
                     <span className={`text-[8.5px] uppercase tracking-widest font-extrabold block ${isLight ? 'text-zinc-400' : 'text-[#FF2E9A]'}`}>{t.focus.note.toUpperCase()}</span>
                     <div className={`italic p-3 rounded-xl border text-[9.5px] leading-relaxed font-sans font-light max-h-[140px] overflow-y-auto scrollbar-thin select-all ${
                       isLight 
-                        ? 'bg-zinc-50 border-zinc-200 text-zinc-650' 
+                        ? 'bg-zinc-50 border-zinc-200 text-zinc-600' 
                         : 'bg-[#04060A]/80 border-[#1E2435] text-stone-300'
                     }`}>
                       {nextEvent.note || nextEvent.description?.slice(0, 160) || t.focus.no_note}
@@ -1141,7 +1141,7 @@ export default function FocusView({ nextEvent, timeRemaining, language = 'es', t
                     rel="noopener noreferrer"
                     className={`w-full text-center py-2 text-[9px] tracking-widest uppercase font-bold rounded-xl transition-all block cursor-pointer border ${
                       isLight 
-                        ? 'border-zinc-200 bg-zinc-50 hover:bg-zinc-100 hover:border-zinc-400 text-zinc-750 hover:text-zinc-900' 
+                        ? 'border-zinc-200 bg-zinc-50 hover:bg-zinc-100 hover:border-zinc-400 text-zinc-700 hover:text-zinc-900' 
                         : 'border-[#FF2E9A]/20 hover:border-[#FF2E9A] text-[#7A839E] hover:text-white bg-[#FF2E9A]/5'
                     }`}
                   >

@@ -152,7 +152,7 @@ export default function DriveView({
                 key={file.id}
                 className={`border p-5 group flex flex-col gap-4 h-40 relative rounded-[2rem] transition-all duration-200 ${
                   isLight 
-                    ? "bg-white border-zinc-250 hover:border-zinc-350 hover:shadow-md" 
+                    ? "bg-white border-zinc-300 hover:border-zinc-400 hover:shadow-md" 
                     : isLive 
                       ? "bg-[#131826]/70 border-[#00f0ff]/40 shadow-[inset_0_0_12px_rgba(0,240,255,0.06)]"
                       : "bg-[#131826]/70 border-[#1E2435] hover:border-[#00f0ff]"
@@ -211,7 +211,7 @@ export default function DriveView({
         
         /* Column List View */
         <div className={`border rounded-[1.75rem] overflow-hidden divide-y ${
-          isLight ? 'bg-white border-zinc-200 divide-zinc-150' : 'border-[#1E2435] bg-[#0a0e17] divide-[#1E2435]'
+          isLight ? 'bg-white border-zinc-200 divide-zinc-200' : 'border-[#1E2435] bg-[#0a0e17] divide-[#1E2435]'
         }`}>
           <div className={`grid grid-cols-12 px-5 py-3 font-mono text-[10px] text-[#7A839E] uppercase tracking-wider font-extrabold ${
             isLight ? 'bg-zinc-50 border-b border-zinc-200' : ''
@@ -298,7 +298,7 @@ export default function DriveView({
                   placeholder="e.g. REPORT_FILE.CFG"
                   className={`w-full font-mono text-xs p-3 focus:outline-none rounded-full ${
                     isLight 
-                      ? 'bg-zinc-100 border border-zinc-200 text-zinc-950 focus:bg-white focus:border-zinc-450' 
+                      ? 'bg-zinc-100 border border-zinc-200 text-zinc-950 focus:bg-white focus:border-zinc-400' 
                       : 'bg-[#131826] border border-[#1E2435] text-white focus:border-[#00f0ff]'
                   }`}
                 />
@@ -371,7 +371,7 @@ export default function DriveView({
             <h3 className={`font-semibold mb-2 flex items-center gap-2 ${
               isLight ? 'text-zinc-950 font-sans text-md' : 'text-white font-display text-lg font-bold'
             }`}>
-              <Upload className={`w-5 h-5 ${isLight ? 'text-zinc-805' : 'text-[#00f0ff]'}`} /> {t.upload_title}
+              <Upload className={`w-5 h-5 ${isLight ? 'text-zinc-800' : 'text-[#00f0ff]'}`} /> {t.upload_title}
             </h3>
             <p className="font-mono text-[10px] text-[#7A839E] mb-4 uppercase">{t.upload_desc}</p>
 

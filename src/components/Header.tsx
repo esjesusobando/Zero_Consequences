@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, Radio, Menu, X, UserPlus, ChevronDown, Columns, Grid, EyeOff, Shield } from "lucide-react";
+import { Search, Radio, Menu, X, UserPlus, ChevronDown, Columns, Grid, EyeOff, Shield, Eye, Sparkles } from "lucide-react";
 import { GoogleUser, ConnectedAccount, CalendarEvent } from "../types";
 import { translations } from "../lib/translations";
 import Logo from "./Logo";
@@ -22,6 +22,8 @@ interface HeaderProps {
   onLanguageChange?: (lang: 'es' | 'en') => void;
   themeMode?: 'craft' | 'cyber';
   onThemeModeChange?: (theme: 'craft' | 'cyber') => void;
+  isZenMode?: boolean;
+  onToggleZenMode?: () => void;
 }
 
 export default function Header({
@@ -41,7 +43,9 @@ export default function Header({
   language = 'es',
   onLanguageChange,
   themeMode = 'craft',
-  onThemeModeChange
+  onThemeModeChange,
+  isZenMode = false,
+  onToggleZenMode
 }: HeaderProps) {
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [showMobileNav, setShowMobileNav] = useState(false);
@@ -121,7 +125,7 @@ export default function Header({
               {nextEvent ? (
                 <>
                   <span className={`font-mono text-[10px] md:text-xs font-bold tracking-wider whitespace-nowrap overflow-hidden text-ellipsis ${
-                    isLightTheme ? 'text-zinc-850' : 'text-[#00f0ff]'
+                    isLightTheme ? 'text-zinc-800' : 'text-[#00f0ff]'
                   }`}>
                     {timeRemaining}
                   </span>
@@ -145,7 +149,7 @@ export default function Header({
         {/* Search Index Filter Node */}
         <div className="relative w-36 sm:w-44 md:w-60 group">
           <Search className={`absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 transition-colors ${
-            isLightTheme ? 'text-zinc-400 group-focus-within:text-zinc-650' : 'text-[#7A839E] group-focus-within:text-[#00f0ff]'
+            isLightTheme ? 'text-zinc-400 group-focus-within:text-zinc-600' : 'text-[#7A839E] group-focus-within:text-[#00f0ff]'
           }`} />
           <input
             type="text"
@@ -190,6 +194,28 @@ export default function Header({
         >
           <Columns className="w-4.5 h-4.5" />
         </button>
+
+        {/* Subtle Zen Mode Toggle Button */}
+        {onToggleZenMode && (
+          <button
+            onClick={onToggleZenMode}
+            className={`p-2 border rounded-xl transition-all duration-300 cursor-pointer focus:outline-none hover:scale-[1.05] flex items-center justify-center gap-1.5 ${
+              isZenMode
+                ? isLightTheme
+                  ? 'bg-emerald-50 border-emerald-500 text-emerald-600 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
+                  : 'bg-neon-magenta/20 border-neon-magenta text-neon-magenta shadow-[0_0_12px_rgba(255,0,127,0.3)]'
+                : isLightTheme
+                  ? 'bg-zinc-50 border-zinc-200 text-zinc-600 hover:border-zinc-400 hover:bg-zinc-100'
+                  : 'bg-[#131826] border border-[#1E2435] text-[#7A839E] hover:text-white hover:border-[#00f0ff]'
+            }`}
+            title={language === 'es' ? 'Modo Zen / Vista Limpia' : 'Zen View Mode'}
+          >
+            <Sparkles className={`w-4.5 h-4.5 ${isZenMode ? 'animate-pulse' : ''}`} />
+            <span className="hidden lg:inline font-mono text-[9px] font-bold uppercase tracking-wider">
+              {isZenMode ? (language === 'es' ? 'ZEN: ACTIVO' : 'ZEN_ON') : (language === 'es' ? 'MODO ZEN' : 'ZEN_OFF')}
+            </span>
+          </button>
+        )}
 
         {/* Consolidated System Hamburger Settings Menu */}
         <div className="relative">
@@ -245,7 +271,7 @@ export default function Header({
                             ? 'bg-gradient-to-r from-[#0052FF] to-[#8FEF10] text-white shadow-sm'
                             : 'bg-neon-cyan/20 border border-[#00f0ff]/30 text-neon-cyan shadow-[0_0_8px_rgba(0,240,255,0.2)]'
                           : isLightTheme
-                            ? 'text-zinc-650 hover:text-[#0052FF] hover:bg-zinc-50/80'
+                            ? 'text-zinc-600 hover:text-[#0052FF] hover:bg-zinc-50/80'
                             : 'text-[#7A839E] hover:text-white hover:bg-[#1c2029]/40'
                       }`}
                       title={language === 'es' ? 'Desplegado' : 'Expanded'}
@@ -264,7 +290,7 @@ export default function Header({
                             ? 'bg-gradient-to-r from-[#0052FF] to-[#8FEF10] text-white shadow-sm'
                             : 'bg-neon-cyan/20 border border-[#00f0ff]/30 text-neon-cyan shadow-[0_0_8px_rgba(0,240,255,0.2)]'
                           : isLightTheme
-                            ? 'text-zinc-650 hover:text-[#0052FF] hover:bg-zinc-50/80'
+                            ? 'text-zinc-600 hover:text-[#0052FF] hover:bg-zinc-50/80'
                             : 'text-[#7A839E] hover:text-white hover:bg-[#1c2029]/40'
                       }`}
                       title={language === 'es' ? 'Iconos' : 'Docked'}
@@ -281,7 +307,7 @@ export default function Header({
                         sidebarState === 'hidden'
                           ? 'bg-red-500 text-white shadow-sm'
                           : isLightTheme
-                            ? 'text-zinc-650 hover:text-red-500 hover:bg-zinc-50/80'
+                            ? 'text-zinc-600 hover:text-red-500 hover:bg-zinc-50/80'
                             : 'text-[#7A839E] hover:text-white hover:bg-[#1c2029]/40'
                       }`}
                       title={language === 'es' ? 'Ocultar' : 'Hidden'}
@@ -300,7 +326,7 @@ export default function Header({
                     {language === 'es' ? 'Idioma del Sistema' : 'System Language'}
                   </label>
                   <div className={`grid grid-cols-2 gap-1 p-1 rounded-xl ${
-                    isLightTheme ? 'bg-zinc-105' : 'bg-[#131826]'
+                    isLightTheme ? 'bg-zinc-100' : 'bg-[#131826]'
                   }`}>
                     <button
                       onClick={() => onLanguageChange?.('es')}
@@ -310,7 +336,7 @@ export default function Header({
                             ? 'bg-gradient-to-r from-[#0052FF] to-[#8FEF10] text-white shadow-sm'
                             : 'bg-neon-cyan/20 border border-[#00f0ff]/30 text-neon-cyan'
                           : isLightTheme
-                            ? 'text-zinc-650 hover:text-[#0052FF] hover:bg-zinc-50/80'
+                            ? 'text-zinc-600 hover:text-[#0052FF] hover:bg-zinc-50/80'
                             : 'text-[#7A839E] hover:text-white hover:bg-[#1c2029]/40'
                       }`}
                     >
@@ -324,7 +350,7 @@ export default function Header({
                             ? 'bg-gradient-to-r from-[#0052FF] to-[#8FEF10] text-white shadow-sm'
                             : 'bg-neon-cyan/20 border border-[#00f0ff]/30 text-neon-cyan'
                           : isLightTheme
-                            ? 'text-zinc-650 hover:text-[#0052FF] hover:bg-zinc-50/80'
+                            ? 'text-zinc-600 hover:text-[#0052FF] hover:bg-zinc-50/80'
                             : 'text-[#7A839E] hover:text-white hover:bg-[#1c2029]/40'
                       }`}
                     >
@@ -339,7 +365,7 @@ export default function Header({
                     {language === 'es' ? 'Tema de Interfaz' : 'App Theme Mode'}
                   </label>
                   <div className={`grid grid-cols-2 gap-1 p-1 rounded-xl ${
-                    isLightTheme ? 'bg-zinc-105' : 'bg-[#131826]'
+                    isLightTheme ? 'bg-zinc-100' : 'bg-[#131826]'
                   }`}>
                     <button
                       onClick={() => onThemeModeChange?.('craft')}
@@ -357,7 +383,7 @@ export default function Header({
                       className={`py-1.5 text-[9px] font-sans font-bold rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
                         !isLightTheme
                           ? 'bg-neon-cyan/20 border border-[#00f0ff]/30 text-neon-cyan shadow-[0_0_8px_rgba(0,240,255,0.25)]'
-                          : 'text-zinc-650 hover:text-[#0052FF] hover:bg-zinc-50/80'
+                          : 'text-zinc-600 hover:text-[#0052FF] hover:bg-zinc-50/80'
                       }`}
                     >
                       <span className="w-2 h-2 rounded-full bg-cyan-400"></span>

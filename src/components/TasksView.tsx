@@ -82,7 +82,7 @@ export default function TasksView({
             placeholder={t.placeholder}
             className={`flex-grow font-mono text-xs px-4 py-3 focus:outline-none transition-all rounded-full ${
               isLight 
-                ? 'bg-zinc-100 border border-zinc-200 text-zinc-900 focus:bg-white focus:border-zinc-450' 
+                ? 'bg-zinc-100 border border-zinc-200 text-zinc-900 focus:bg-white focus:border-zinc-400' 
                 : 'bg-[#131826] border border-[#1E2435] text-white focus:border-[#00f0ff] rounded-xs'
             }`}
           />
@@ -138,7 +138,7 @@ export default function TasksView({
                         isCompleted 
                           ? 'line-through text-zinc-405 text-zinc-400' 
                           : isLight 
-                            ? 'text-zinc-850 font-sans' 
+                            ? 'text-zinc-800 font-sans' 
                             : 'text-[#dfe2ef] font-mono'
                       }`}>
                         {task.title}

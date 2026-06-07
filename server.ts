@@ -70,39 +70,43 @@ let sandboxEmails = [
 ];
 
 // Helper to get real relative meetings based on server restart or mock countdowns
+let sandboxMeetingsList: any[] = [];
 const getSandboxMeetings = () => {
-  const baseTime = Date.now();
-  return [
-    {
-      id: "meet_1",
-      summary: "CQ // Daily System Core Sync",
-      description: "Weekly sync to recalibrate nodes, purge stale cache and files.",
-      start: { dateTime: new Date(baseTime + 18 * 60 * 1000).toISOString() }, // 18 minutes from now
-      end: { dateTime: new Date(baseTime + 48 * 60 * 1000).toISOString() },
-      location: "Virtual Terminal Node 4 (Main Deck - Server C)",
-      htmlLink: "#",
-      attendees: [
-        { displayName: "Operator IA", email: "ia.strongmagazine@gmail.com" },
-        { displayName: "System Daemon", email: "daemon.cq@consequences.sh" },
-        { displayName: "Audit Core Unit", email: "audit.unit4@consequences.sh" }
-      ],
-      note: "CRITICAL OPERATION: Keep containment values in mind. Purging requires double confirmation."
-    },
-    {
-      id: "meet_2",
-      summary: "OPERATOR SECURITY AUDIT",
-      description: "Mandatory security audit with LEVEL_7_ACCESS supervisor.",
-      start: { dateTime: new Date(baseTime + 2 * 60 * 60 * 1000).toISOString() }, // 2 hours from now
-      end: { dateTime: new Date(baseTime + 3 * 60 * 60 * 1000).toISOString() },
-      location: "Secure Feed Room #09 (Secured Sub-level)",
-      htmlLink: "#",
-      attendees: [
-        { displayName: "Operator IA", email: "ia.strongmagazine@gmail.com" },
-        { displayName: "Lead Supervisor Intel", email: "intel.supervisor7@consequences.sh" }
-      ],
-      note: "PREPARATION REQ: Check logs of previous 72 hours for active deviations."
-    }
-  ];
+  if (sandboxMeetingsList.length === 0) {
+    const baseTime = Date.now();
+    sandboxMeetingsList = [
+      {
+        id: "meet_1",
+        summary: "CQ // Daily System Core Sync",
+        description: "Weekly sync to recalibrate nodes, purge stale cache and files.",
+        start: { dateTime: new Date(baseTime + 18 * 60 * 1000).toISOString() }, // 18 minutes from now
+        end: { dateTime: new Date(baseTime + 48 * 60 * 1000).toISOString() },
+        location: "Virtual Terminal Node 4 (Main Deck - Server C)",
+        htmlLink: "#",
+        attendees: [
+          { displayName: "Operator IA", email: "ia.strongmagazine@gmail.com" },
+          { displayName: "System Daemon", email: "daemon.cq@consequences.sh" },
+          { displayName: "Audit Core Unit", email: "audit.unit4@consequences.sh" }
+        ],
+        note: "CRITICAL OPERATION: Keep containment values in mind. Purging requires double confirmation."
+      },
+      {
+        id: "meet_2",
+        summary: "OPERATOR SECURITY AUDIT",
+        description: "Mandatory security audit with LEVEL_7_ACCESS supervisor.",
+        start: { dateTime: new Date(baseTime + 2 * 60 * 60 * 1000).toISOString() }, // 2 hours from now
+        end: { dateTime: new Date(baseTime + 3 * 60 * 60 * 1000).toISOString() },
+        location: "Secure Feed Room #09 (Secured Sub-level)",
+        htmlLink: "#",
+        attendees: [
+          { displayName: "Operator IA", email: "ia.strongmagazine@gmail.com" },
+          { displayName: "Lead Supervisor Intel", email: "intel.supervisor7@consequences.sh" }
+        ],
+        note: "PREPARATION REQ: Check logs of previous 72 hours for active deviations."
+      }
+    ];
+  }
+  return sandboxMeetingsList;
 };
 
 // Determine redirect URI dynamically
@@ -125,7 +129,7 @@ app.get("/api/auth/url", (req, res) => {
   const scopes = [
     "https://www.googleapis.com/auth/userinfo.profile",
     "https://www.googleapis.com/auth/userinfo.email",
-    "https://www.googleapis.com/auth/calendar.readonly",
+    "https://www.googleapis.com/auth/calendar",
     "https://www.googleapis.com/auth/drive.readonly",
     "https://www.googleapis.com/auth/gmail.readonly",
     "https://www.googleapis.com/auth/tasks.readonly"
@@ -280,6 +284,63 @@ app.get("/api/calendar", async (req, res) => {
   } catch (err: any) {
     console.error("Calendar fetch error:", err);
     return res.status(500).json({ error: "Internal calendar proxy failure" });
+  }
+});
+
+// Update Calendar Event Proxy API (Supports both sandbox and live Google Calendar)
+app.post("/api/calendar/update", async (req, res) => {
+  const { id, summary, description, location, note, startDateTime, endDateTime } = req.body;
+  const token = getAuthToken(req);
+
+  if (!token) {
+    // Sandbox update
+    const list = getSandboxMeetings();
+    const meet = list.find((m: any) => m.id === id);
+    if (meet) {
+      if (summary !== undefined) meet.summary = summary;
+      if (description !== undefined) meet.description = description;
+      if (location !== undefined) meet.location = location;
+      if (note !== undefined) meet.note = note;
+      if (startDateTime !== undefined) meet.start = { dateTime: startDateTime };
+      if (endDateTime !== undefined) meet.end = { dateTime: endDateTime };
+      return res.json({ success: true, item: meet });
+    }
+    return res.status(404).json({ error: "Sandbox meeting not found" });
+  }
+
+  // Real Google Calendar update
+  try {
+    const patches: any = {};
+    if (summary !== undefined) patches.summary = summary;
+    if (description !== undefined) patches.description = description;
+    if (location !== undefined) patches.location = location;
+    if (startDateTime !== undefined) patches.start = { dateTime: startDateTime };
+    if (endDateTime !== undefined) patches.end = { dateTime: endDateTime };
+
+    // Google Calendar API PATCH event details
+    const response = await fetch(
+      `https://www.googleapis.com/calendar/v3/calendars/primary/events/${id}`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(patches)
+      }
+    );
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.warn("Google Calendar PATCH error status:", response.status, errText);
+      return res.status(response.status).json({ error: "Google Calendar Update failed", details: errText });
+    }
+
+    const data = await response.json();
+    return res.json({ success: true, item: data });
+  } catch (err: any) {
+    console.error("Calendar update fetch exception:", err);
+    return res.status(500).json({ error: "Internal calendar update proxy failure" });
   }
 });
 
